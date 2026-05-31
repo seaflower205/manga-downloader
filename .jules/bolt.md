@@ -1,0 +1,3 @@
+## 2024-05-24 - Throttling DOM Bridge MutationObserver
+**Learning:** The DOM bridge `MutationObserver` in `content.js` fires very frequently when continuous changes (like scrolling) happen on manga reading sites. If unthrottled, calling `Detector.readBridge()` synchronously on every mutation can lead to main thread blocking and layout thrashing, especially given the heavy string processing done in the bridge.
+**Action:** When observing rapid DOM mutations, specifically for elements that update continuously during user interaction, wrap the reaction in `requestAnimationFrame` using a boolean "pending" flag. This correctly batches multiple changes per frame without losing data, keeping the main thread free.
