@@ -219,7 +219,21 @@
       const bridge = document.getElementById(BRIDGE_ID);
       if (bridge) {
         Detector.readBridge();
-        const observer = new MutationObserver(() => Detector.readBridge());
+        let isReadBridgePending = false;
+
+        // ⚡ Bolt: Throttled MutationObserver callback using requestAnimationFrame
+        // Why: The DOM bridge may trigger multiple rapid mutations during continuous page
+        // changes (e.g. scrolling). Throttling prevents main thread starvation and layout thrashing.
+        // Impact: Batches multiple mutations into a single operation per frame.
+        const observer = new MutationObserver(() => {
+          if (!isReadBridgePending) {
+            isReadBridgePending = true;
+            window.requestAnimationFrame(() => {
+              Detector.readBridge();
+              isReadBridgePending = false;
+            });
+          }
+        });
         observer.observe(bridge, { childList: true, characterData: true, subtree: true });
       }
 
