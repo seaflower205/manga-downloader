@@ -1,0 +1,3 @@
+## 2024-03-24 - WAI-ARIA Management in Vanilla JS Components
+**Learning:** This app builds custom UI components (such as navigation tabs and icon-only buttons) using plain HTML and vanilla JS, meaning there are no framework-level abstractions handling accessibility out of the box.
+**Action:** When creating or modifying interactive elements, always manually add standard WAI-ARIA attributes (e.g., `role`, `aria-label`, `aria-controls`, `aria-selected`, `aria-hidden` for SVGs) and ensure JS event handlers actively toggle these attributes (like `aria-selected` for tabs) to maintain correct screen reader states.
