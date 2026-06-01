@@ -1,0 +1,3 @@
+## 2024-06-18 - Throttle Continuous DOM Observers
+**Learning:** The Chrome extension uses a `MutationObserver` to watch for DOM updates. Since these can happen frequently, running expensive operations (like JSON parsing and array normalization) inside the observer synchronously blocks the main thread and can cause callback starvation.
+**Action:** When implementing or optimizing `MutationObserver` for continuous updates, always use `requestAnimationFrame` with a boolean flag to batch read operations to at most once per frame. This ensures efficient DOM reads without starvation during rapid mutations.

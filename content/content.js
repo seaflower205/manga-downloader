@@ -219,7 +219,17 @@
       const bridge = document.getElementById(BRIDGE_ID);
       if (bridge) {
         Detector.readBridge();
-        const observer = new MutationObserver(() => Detector.readBridge());
+        let isReadingBridge = false;
+        const observer = new MutationObserver(() => {
+          if (!isReadingBridge) {
+            isReadingBridge = true;
+            // Throttle reading bridge to avoid starvation and main thread blocks during rapid DOM mutations
+            requestAnimationFrame(() => {
+              Detector.readBridge();
+              isReadingBridge = false;
+            });
+          }
+        });
         observer.observe(bridge, { childList: true, characterData: true, subtree: true });
       }
 
