@@ -844,7 +844,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         div.style.display = 'flex';
         div.style.alignItems = 'flex-start';
         div.style.gap = '6px';
-        div.innerHTML = `<span style="flex-shrink:0;">${prefix}</span><span>${text}</span>`;
+
+        const prefixSpan = document.createElement('span');
+        prefixSpan.style.flexShrink = '0';
+        prefixSpan.textContent = prefix;
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = text;
+
+        div.appendChild(prefixSpan);
+        div.appendChild(textSpan);
         smartContent.appendChild(div);
         smartResultsDiv.scrollTop = smartResultsDiv.scrollHeight;
       };
