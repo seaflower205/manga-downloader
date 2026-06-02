@@ -1,0 +1,3 @@
+## 2024-06-02 - Optimize Continuous DOM Observers
+**Learning:** The extension relies on a `MutationObserver` in `content.js` to watch for DOM changes from a script injection bridge. When DOM mutations happen continuously (e.g., due to dynamic page loading or animations), a naive `MutationObserver` without throttling can cause callback starvation and block the main thread. Pure `setTimeout` debouncing might cause starvation as well during continuous animations.
+**Action:** When optimizing continuous DOM observers like `MutationObserver` in vanilla JS, prefer throttling (e.g., using `requestAnimationFrame` with boolean flags) over pure `setTimeout` debouncing. This ensures efficient batching of DOM reads without causing starvation.
