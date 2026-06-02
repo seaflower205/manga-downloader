@@ -219,7 +219,25 @@
       const bridge = document.getElementById(BRIDGE_ID);
       if (bridge) {
         Detector.readBridge();
-        const observer = new MutationObserver(() => Detector.readBridge());
+
+        // ⚡ Bolt: Performance Optimization
+        // Why: The DOM bridge may receive rapid, continuous updates (e.g. from page animations or rapid script injections).
+        // A naive MutationObserver triggers its callback microtasks too frequently, starving the main thread.
+        // Impact: Reduces CPU overhead and callback execution frequency during continuous mutations by batching DOM reads to max 60fps.
+        let isReadingBridge = false;
+        const observer = new MutationObserver(() => {
+          if (!isReadingBridge) {
+            isReadingBridge = true;
+            requestAnimationFrame(() => {
+              try {
+                Detector.readBridge();
+              } finally {
+                // Ensure the lock is always released even if an exception occurs
+                isReadingBridge = false;
+              }
+            });
+          }
+        });
         observer.observe(bridge, { childList: true, characterData: true, subtree: true });
       }
 
