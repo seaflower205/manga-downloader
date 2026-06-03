@@ -59,7 +59,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     btn.type = 'button';
     btn.className = className;
     btn.title = title;
-    btn.innerHTML = icon;
+    btn.setAttribute('aria-label', title);
+    const iconSpan = document.createElement('span');
+    iconSpan.setAttribute('aria-hidden', 'true');
+    iconSpan.innerHTML = icon;
+    btn.appendChild(iconSpan);
     return btn;
   }
 
@@ -204,11 +208,18 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Tab switching handler
   tabs.forEach(tab => {
+    // Initialize aria-selected based on initial state
+    tab.setAttribute('aria-selected', tab.classList.contains('active') ? 'true' : 'false');
+
     tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
+      tabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
       tabContents.forEach(c => c.classList.remove('active'));
 
       tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
       const activeTabId = tab.getAttribute('data-tab');
       const activeTab = document.getElementById(activeTabId);
       if (activeTab) activeTab.classList.add('active');
