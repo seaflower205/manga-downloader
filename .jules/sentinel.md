@@ -1,0 +1,4 @@
+## 2024-06-03 - HTML Escaping Vulnerability via `.innerHTML`
+**Vulnerability:** The custom `escapeHtml` function across the extension (e.g. `content/content.js`, `content/ui.js`) incorrectly utilized `div.innerHTML` after inserting a text node. This method escapes `<` and `>` but fails to escape single `'` and double `"` quotes, allowing attribute-based Cross-Site Scripting (XSS) if unescaped variables are dynamically inserted into HTML attributes.
+**Learning:** Text node creation followed by `.innerHTML` extraction is insufficient for comprehensive HTML escaping in browser environments, as the DOM parser intentionally does not escape quotes within text content.
+**Prevention:** Implement a full regex replacement for `&`, `<`, `>`, `"`, and `'`. Ensure defensive handling for `null`/`undefined` prior to string conversion. Always favor `.textContent` for assigning variables directly to the DOM when `innerHTML` templates aren't necessary.
