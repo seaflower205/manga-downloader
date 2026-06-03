@@ -219,7 +219,21 @@
       const bridge = document.getElementById(BRIDGE_ID);
       if (bridge) {
         Detector.readBridge();
-        const observer = new MutationObserver(() => Detector.readBridge());
+        // Optimize frequent DOM mutations using a lock and requestAnimationFrame
+        // This prevents callback starvation and blocking the main thread
+        let isReadingBridge = false;
+        const observer = new MutationObserver(() => {
+          if (!isReadingBridge) {
+            isReadingBridge = true;
+            window.requestAnimationFrame(() => {
+              try {
+                Detector.readBridge();
+              } finally {
+                isReadingBridge = false;
+              }
+            });
+          }
+        });
         observer.observe(bridge, { childList: true, characterData: true, subtree: true });
       }
 
