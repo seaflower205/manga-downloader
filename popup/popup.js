@@ -844,7 +844,32 @@ document.addEventListener('DOMContentLoaded', async () => {
         div.style.display = 'flex';
         div.style.alignItems = 'flex-start';
         div.style.gap = '6px';
-        div.innerHTML = `<span style="flex-shrink:0;">${prefix}</span><span>${text}</span>`;
+
+        const prefixSpan = document.createElement('span');
+        prefixSpan.style.flexShrink = '0';
+        prefixSpan.textContent = prefix;
+
+        const textSpan = document.createElement('span');
+
+        // Safely parse <strong> and ` formatting without using innerHTML
+        const parts = text.split(/(<strong>.*?<\/strong>|`.*?`)/g);
+        parts.forEach(part => {
+          if (!part) return;
+          if (part.startsWith('<strong>') && part.endsWith('</strong>')) {
+            const strong = document.createElement('strong');
+            strong.textContent = part.slice(8, -9);
+            textSpan.appendChild(strong);
+          } else if (part.startsWith('`') && part.endsWith('`')) {
+            const code = document.createElement('code');
+            code.textContent = part.slice(1, -1);
+            textSpan.appendChild(code);
+          } else {
+            textSpan.appendChild(document.createTextNode(part));
+          }
+        });
+
+        div.appendChild(prefixSpan);
+        div.appendChild(textSpan);
         smartContent.appendChild(div);
         smartResultsDiv.scrollTop = smartResultsDiv.scrollHeight;
       };
