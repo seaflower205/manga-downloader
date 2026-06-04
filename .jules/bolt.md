@@ -1,0 +1,3 @@
+## 2024-06-25 - Throttle DOM Mutation Observers
+**Learning:** The Manga Downloader extension relies heavily on a `MutationObserver` in `content/content.js` to read data intercepted from the main world context via a DOM bridge. Doing this synchronously on every DOM mutation introduces massive performance overhead, especially on image-heavy manga pages where changes happen frequently, leading to main thread starvation.
+**Action:** When implementing or fixing continuous DOM observers (`MutationObserver`, `IntersectionObserver`) in vanilla JS, always prioritize throttling with `requestAnimationFrame` combined with a safe boolean lock (`isReadingBridge`), releasing the lock inside a `try...finally` block to prevent observer freezing on exception.
