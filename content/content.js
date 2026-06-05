@@ -219,7 +219,24 @@
       const bridge = document.getElementById(BRIDGE_ID);
       if (bridge) {
         Detector.readBridge();
-        const observer = new MutationObserver(() => Detector.readBridge());
+        let timeoutId = null;
+        let isReadingBridge = false;
+
+        const observer = new MutationObserver(() => {
+          if (isReadingBridge) return;
+
+          if (timeoutId === null) {
+             timeoutId = setTimeout(() => {
+                isReadingBridge = true;
+                try {
+                   Detector.readBridge();
+                } finally {
+                   isReadingBridge = false;
+                   timeoutId = null;
+                }
+             }, 50); // Throttle to 50ms (20 frames per second max) to allow for background execution
+          }
+        });
         observer.observe(bridge, { childList: true, characterData: true, subtree: true });
       }
 
