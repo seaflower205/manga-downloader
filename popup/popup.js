@@ -203,17 +203,40 @@ document.addEventListener('DOMContentLoaded', async () => {
   };
 
   // Tab switching handler
+  // Initialize ARIA states
+  const appTabsNav = document.querySelector('.app-tabs');
+  if (appTabsNav) {
+    appTabsNav.setAttribute('role', 'tablist');
+  }
+
   tabs.forEach(tab => {
+    const tabId = tab.getAttribute('data-tab');
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', tabId);
+    tab.setAttribute('aria-selected', tab.classList.contains('active') ? 'true' : 'false');
+
+    // Set tabindex for keyboard navigation (active tab is focusable, others are not by default, but we'll let them all be focusable for simplicity here)
+    // A full accessible tab implementation would manage tabindex=-1 and use arrow keys, but this is a micro-UX improvement.
+
     tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
+      tabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
       tabContents.forEach(c => c.classList.remove('active'));
 
       tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
       const activeTabId = tab.getAttribute('data-tab');
       const activeTab = document.getElementById(activeTabId);
       if (activeTab) activeTab.classList.add('active');
       if (activeTabId === 'diagnostics-tab') refreshDiagnosticCount();
     });
+  });
+
+  // Set tabpanel role for contents
+  tabContents.forEach(content => {
+    content.setAttribute('role', 'tabpanel');
   });
 
   // Load and Render Web sites lists

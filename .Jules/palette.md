@@ -1,0 +1,3 @@
+## 2024-06-05 - WAI-ARIA state management for custom vanilla JS tabs
+**Learning:** When building custom tab components with vanilla JavaScript (like in `popup.html`), it's crucial to explicitly manage WAI-ARIA states. Specifically, the container needs `role="tablist"`, each tab button needs `role="tab"`, `aria-controls`, and dynamic `aria-selected` toggling, while the content panels need `role="tabpanel"`. Additionally, icon-only buttons need `aria-label` and decorative SVGs need `aria-hidden="true"`.
+**Action:** Always ensure custom UI components implement proper ARIA roles and state toggling, avoiding reliance on visual cues alone. Use `aria-hidden="true"` for decorative icons to prevent screen reader noise.
