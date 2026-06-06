@@ -219,7 +219,21 @@
       const bridge = document.getElementById(BRIDGE_ID);
       if (bridge) {
         Detector.readBridge();
-        const observer = new MutationObserver(() => Detector.readBridge());
+        let isReadingBridge = false;
+        // ⚡ Bolt: Throttled MutationObserver using setTimeout and boolean lock.
+        // Prevents callback starvation and main thread blocking from rapid DOM mutations,
+        // using setTimeout (50ms) instead of requestAnimationFrame for reliability in background tabs.
+        const observer = new MutationObserver(() => {
+          if (isReadingBridge) return;
+          isReadingBridge = true;
+          setTimeout(() => {
+            try {
+              Detector.readBridge();
+            } finally {
+              isReadingBridge = false;
+            }
+          }, 50);
+        });
         observer.observe(bridge, { childList: true, characterData: true, subtree: true });
       }
 
