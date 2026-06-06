@@ -59,7 +59,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     btn.type = 'button';
     btn.className = className;
     btn.title = title;
-    btn.innerHTML = icon;
+    btn.setAttribute('aria-label', title);
+
+    // Add aria-hidden="true" to SVG icons if they exist in the HTML
+    let iconHtml = icon;
+    if (typeof icon === 'string' && icon.includes('<svg') && !icon.includes('aria-hidden')) {
+        iconHtml = icon.replace('<svg ', '<svg aria-hidden="true" ');
+    }
+    btn.innerHTML = iconHtml;
+
     return btn;
   }
 
