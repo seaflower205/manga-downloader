@@ -858,7 +858,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         smartContent.innerHTML = '';
-        appendStep(`Đang kiểm tra tab: <strong>${tab.title || 'Manga'}</strong>`, 'info');
+        const safeTitle = Security.toSafeString(tab.title || 'Manga', 200).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        appendStep(`Đang kiểm tra tab: <strong>${safeTitle}</strong>`, 'info');
 
         const url = tab.url;
         if (!url.startsWith('http:') && !url.startsWith('https:')) {
