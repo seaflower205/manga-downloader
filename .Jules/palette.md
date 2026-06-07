@@ -1,0 +1,3 @@
+## 2026-06-07 - Added WAI-ARIA tab pattern to vanilla JS UI
+**Learning:** Custom UI components built with vanilla JS require manual WAI-ARIA state management. The extension's navigation tabs were missing essential structural ARIA roles (`tablist`, `tab`, `tabpanel`) and state attributes (`aria-selected`), causing screen readers to misinterpret the interface. Testing DOM-manipulating vanilla JS requires correctly mocking global browser APIs (like `chrome.runtime.onMessage.addListener`) within a transient jsdom environment.
+**Action:** When creating or modifying custom UI components (tabs, accordions, dialogs) in vanilla JS, explicitly build and test the required WAI-ARIA pattern and state synchronization within the component's event listeners.
