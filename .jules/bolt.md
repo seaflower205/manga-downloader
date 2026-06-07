@@ -1,0 +1,3 @@
+## 2024-05-24 - Throttling DOM Observers in Extension Content Scripts
+**Learning:** Continuous DOM observers like `MutationObserver` in vanilla JS content scripts (e.g., for communication bridges) can cause callback starvation and block the main thread if unthrottled. `requestAnimationFrame` is aggressively throttled or paused in background tabs, halting background communication.
+**Action:** Use a `setTimeout`-based approach with a reasonable interval (e.g., 50ms) and a boolean lock instead of `requestAnimationFrame` to safely throttle background tab reliable operations. Always ensure locks are safely released in a `try...finally` block.
