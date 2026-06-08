@@ -1,0 +1,4 @@
+## 2024-05-15 - [XSS] Unsafe HTML Escaping via DOM innerHTML
+**Vulnerability:** The `escapeHtml` function used DOM parsing (`document.createElement('div').appendChild(document.createTextNode(str)); return div.innerHTML;`) to escape HTML entities.
+**Learning:** This approach successfully escapes `<`, `>`, and `&`, but it completely fails to escape quotes (`"` and `'`). If this function is used to escape attributes (e.g., `<div title="${escapeHtml(userTitle)}">`), an attacker can supply a quote to break out of the attribute and inject an `onerror`, `onload`, or other malicious attributes, leading to a Cross-Site Scripting (XSS) attack.
+**Prevention:** Always use regex replacements that explicitly cover all 5 unsafe characters: `&`, `<`, `>`, `"`, and `'`. Also handle `null`/`undefined` appropriately. Never rely on the DOM parser for general string sanitization to prevent XSS.
